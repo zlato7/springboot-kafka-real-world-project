@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: wikimedia-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: wikimedia
+      MYSQL_USER: wikiuser
+      MYSQL_PASSWORD: wikipass
+    ports:
+      - "3306:3306"
+    volumes:
+      - wikimedia-mysql-data:/var/lib/mysql
+
+volumes:
+  wikimedia-mysql-data:
